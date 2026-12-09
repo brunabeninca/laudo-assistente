@@ -66,6 +66,8 @@
   .num { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; }
   .step-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding-top: 5px; }
   .muted { color: var(--muted); font-size: 0.97rem; }
+  .where { align-self: flex-start; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .where.claude { background: transparent; border: 1px solid var(--accent); }
 
   .btn { align-self: flex-start; display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; border-radius: 10px; padding: 12px 20px; }
   .btn:focus-visible, .copy:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -115,20 +117,24 @@
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Instale o Claude</h3>
         <p>Baixe o aplicativo, abra o arquivo e arraste o Claude para a pasta Aplicativos.</p>
         <a class="btn" href="https://claude.ai/download">Baixar o Claude</a>
       </div></div>
       <div class="step"><div class="num">2</div><div class="step-body">
+        <span class="where claude">No Claude</span>
         <h3>Entre na sua conta</h3>
         <p>Abra o Claude e entre com o seu e-mail ou a conta Google. Se não tiver conta, crie na mesma tela.</p>
       </div></div>
       <div class="step"><div class="num">3</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Assine um plano pago</h3>
         <p>Escolha o Pro, o Max ou o Ultra. Em dúvida, fale com a Bruna.</p>
         <a class="btn" href="https://claude.com/pricing">Ver os planos</a>
       </div></div>
       <div class="step"><div class="num">4</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Tenha o Google Chrome</h3>
         <p>Se ele ainda não estiver na pasta Aplicativos, baixe.</p>
         <a class="btn" href="https://www.google.com/chrome/">Baixar o Chrome</a>
@@ -149,28 +155,34 @@
     <div class="part-head">
       <span class="tag">Parte 2</span>
       <h2 id="p2">Instalar o agente</h2>
+      <p class="skip">Os passos 5 a 8 são feitos no computador, fora do Claude. Você só volta ao Claude no passo 9.</p>
     </div>
     <div class="steps">
       <div class="step"><div class="num">5</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Baixe e abra o arquivo</h3>
         <p>Depois de baixar, dê dois cliques nele. Deve aparecer a pasta <kbd>laudo-agente</kbd> dentro de Downloads.</p>
         <a class="btn" href="https://github.com/brunabeninca/laudo-assistente/releases/download/v0.1.0/laudo-agente-0.1.0.zip">Baixar o arquivo do agente</a>
       </div></div>
       <div class="step"><div class="num">6</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Abra o Terminal</h3>
         <p>Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte <kbd>Enter</kbd>.</p>
       </div></div>
       <div class="step"><div class="num">7</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Cole o comando</h3>
         <p>Clique em Copiar, cole no Terminal com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>. Deu certo quando aparecer "Pronto" no fim.</p>
         <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh</code><button class="copy" type="button">Copiar</button></div>
         <p class="muted">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em Instalar, espere e cole o comando de novo.</p>
       </div></div>
       <div class="step"><div class="num">8</div><div class="step-body">
+        <span class="where">No computador</span>
         <h3>Reabra o Claude</h3>
         <p>Se o Claude estiver aberto, feche por completo com <kbd>Cmd</kbd> + <kbd>Q</kbd>. Depois abra o aplicativo.</p>
       </div></div>
       <div class="step"><div class="num">9</div><div class="step-body">
+        <span class="where claude">No Claude</span>
         <h3>Confira</h3>
         <p>No Claude, abra a aba <strong>Code</strong>, escolha a pasta onde ficam os seus pacientes e digite <kbd>/</kbd>. Devem aparecer <kbd>iniciar-paciente</kbd> e <kbd>registrar-coleta</kbd>.</p>
       </div></div>
@@ -191,6 +203,7 @@
     <div class="part-head">
       <span class="tag">Parte 3</span>
       <h2 id="p3">Usar o agente</h2>
+      <p class="skip">Aqui você usa o Claude, na aba Code.</p>
     </div>
     <div class="use">
       <div>
