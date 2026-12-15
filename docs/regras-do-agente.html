@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que o agente faz e não faz · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html" aria-current="page">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Usar o agente</span>
+        <h1>O que o agente faz e não faz</h1>
+        <p class="lede">O agente só organiza e copia. As decisões e os textos do laudo continuam sendo seus.</p>
+      </header>
+      <div class="two">
+        <div>
+          <h3>O que ele faz</h3>
+          <ul class="list">
+            <li>Cria a pasta de cada paciente.</li>
+            <li>Copia as respostas dos formulários para PDF, do jeito que foram escritas.</li>
+            <li>Pergunta antes de cada passo importante.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>O que ele não faz</h3>
+          <ul class="list">
+            <li>Escrever parecer, interpretar resultados ou corrigir o que o paciente respondeu.</li>
+            <li>Apagar ou sobrescrever arquivos sem perguntar.</li>
+            <li>Guardar dados de pacientes fora da pasta do paciente.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted">As planilhas em CSV têm os dados de todos os pacientes. Apague os arquivos da pasta Downloads depois de usar.</p>
+      <nav class="pager" aria-label="Navegar entre páginas">
+        <a href="registrar-coleta.html"><span class="k">Anterior</span><span class="t">Registrar a coleta</span></a>
+      </nav>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>

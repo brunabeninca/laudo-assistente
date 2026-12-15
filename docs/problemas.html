@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemas comuns · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html" aria-current="page">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Ajuda</span>
+        <h1>Problemas comuns</h1>
+        <p class="lede">Se algo não sair como o guia descreve, veja se o seu caso está aqui.</p>
+      </header>
+
+      <section class="block">
+        <h2>Na instalação</h2>
+        <div class="qa">
+          <div>
+            <h3>O Terminal não encontra o Python</h3>
+            <p>Cole este comando, clique em Instalar na janela que aparecer e espere terminar. Depois repita o <a href="instalar-agente.html">passo 3 da instalação</a>.</p>
+            <div class="cmd"><code>xcode-select --install</code><button class="copy" type="button">Copiar</button></div>
+          </div>
+          <div>
+            <h3>Os comandos não aparecem quando digito /</h3>
+            <p>Feche o Claude com Cmd + Q e abra de novo. Se continuar igual, cole o comando abaixo e veja se alguma linha começa com [erro].</p>
+            <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh verificar</code><button class="copy" type="button">Copiar</button></div>
+          </div>
+          <div>
+            <h3>O PDF não foi gerado</h3>
+            <p>Confira se o Chrome (ou o Edge) está na pasta Aplicativos e rode a conferência de novo.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>No uso</h2>
+        <div class="qa">
+          <div>
+            <h3>O agente quer criar a pasta no lugar errado</h3>
+            <p>Responda que não. Abra uma nova conversa na aba Code, escolhendo a pasta certa, e peça de novo.</p>
+          </div>
+          <div>
+            <h3>O agente não encontra o paciente</h3>
+            <p>O nome pode estar escrito de outro jeito na planilha. Diga como ele aparece lá, ou veja os nomes parecidos que o agente mostrar.</p>
+          </div>
+          <div>
+            <h3>O agente não encontra a planilha</h3>
+            <p>Baixe a planilha em CSV e deixe na pasta Downloads. Confira se é a planilha certa: a da anamnese para iniciar um paciente, a da coleta para registrar a coleta.</p>
+          </div>
+          <div>
+            <h3>O Claude pediu permissão para rodar um comando</h3>
+            <p>Pode permitir. É assim que o agente cria as pastas e os PDFs.</p>
+          </div>
+        </div>
+      </section>
+
+      <p class="muted">Se nada resolver, tire uma foto da tela e mande para a Bruna.</p>
+
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>

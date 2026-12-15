@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registrar a coleta · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html" aria-current="page">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Usar o agente</span>
+        <h1>Registrar a coleta</h1>
+        <p class="lede">Use no dia da avaliação. O agente acha a pasta do paciente e salva nela um PDF com as respostas da coleta.</p>
+      </header>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="step-body">
+          <span class="where">No computador</span>
+          <h3>Baixe a planilha da coleta em CSV</h3>
+          <p>No Google Planilhas: <strong>Arquivo, Fazer download, Valores separados por vírgula (.csv)</strong>.</p>
+          <p class="muted">Se quiser o nome completo do paciente no PDF, baixe também a planilha da anamnese.</p>
+        </div></div>
+        <div class="step"><div class="num">2</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Peça ao agente</h3>
+          <p>Escreva a frase abaixo, trocando Fulano pelo nome do paciente.</p>
+          <div class="say">registrar a coleta do paciente Fulano</div>
+        </div></div>
+        <div class="step"><div class="num">3</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Responda ao que o agente perguntar</h3>
+          <p>Ele acha a pasta pelo nome. Se você escrever só o primeiro nome, ele pergunta se é o paciente certo antes de continuar.</p>
+        </div></div>
+        <div class="step"><div class="num">4</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Pronto</h3>
+          <p>O PDF das respostas ficou na subpasta <kbd>Formularios</kbd> da pasta do paciente.</p>
+        </div></div>
+        <div class="step"><div class="num">5</div><div class="step-body">
+          <span class="where">No computador</span>
+          <h3>Apague os CSVs</h3>
+          <p>Apague os arquivos da pasta Downloads. Eles têm os dados de todos os pacientes.</p>
+        </div></div>
+      </div>
+      <details class="why">
+        <summary>O que aparece no PDF?</summary>
+        <div>
+          <p>As respostas do jeito que foram escritas, agrupadas por teste. As perguntas sem resposta não aparecem, e o rodapé diz quantas ficaram de fora.</p>
+          <p>Se o paciente ainda não tem pasta, o agente avisa e oferece iniciar o paciente primeiro.</p>
+        </div>
+      </details>
+      <nav class="pager" aria-label="Navegar entre páginas">
+        <a href="iniciar-paciente.html"><span class="k">Anterior</span><span class="t">Iniciar um paciente novo</span></a>
+        <a class="prox" href="regras-do-agente.html"><span class="k">Próxima</span><span class="t">O que o agente faz e não faz</span></a>
+      </nav>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>

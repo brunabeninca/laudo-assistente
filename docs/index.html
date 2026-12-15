@@ -3,239 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guia do Agente de Laudo</title>
-<meta name="claude:search" content="Guia curto em português para instalar e usar um agente de organização de pastas e PDFs no Claude Code, em um Mac. Tem nove passos numerados em duas partes, uma parte sobre como usar os dois comandos do dia a dia e uma lista de soluções para problemas comuns. Cada parte tem um toggle opcional explicando as etapas. Visual limpo e calmo, em tons de névoa e roxo, com botões de copiar. Também pode ser chamado de manual de instalação ou tutorial de setup.">
+<title>Agente de laudo</title>
 <link rel="stylesheet" href="ds/ds.css">
-<style>
-  /* Layout: coluna estreita, muito espaço em branco, nove passos em sequência. Só a ação fica à vista; explicações e ajuda ficam em toggles.
-     Visual: design system da Bruna (tema designer, estilo editorial), copiado para ds/ por scripts/sincronizar_ds.py.
-     Aqui ficam só o layout da página e os usos dos tokens. Texto em 18px de propósito, para leitura confortável. */
-  :root { color-scheme: light; }
-
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--ds-color-bg-canvas); color: var(--ds-color-text-primary);
-    font-family: var(--ds-font-body); font-size: 1.125rem; line-height: var(--ds-text-leading-body);
-    padding-block: var(--ds-space-2xl) var(--ds-space-3xl);
-    padding-left: max(20px, env(safe-area-inset-left, 0px));
-    padding-right: max(20px, env(safe-area-inset-right, 0px));
-  }
-  .wrap { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--ds-space-3xl); }
-  h1, h2, h3 { margin: 0; font-family: var(--ds-font-display); font-weight: var(--ds-text-weight-heading); line-height: var(--ds-text-leading-heading); text-wrap: balance; }
-  h1 { font-size: var(--ds-text-size-h1); letter-spacing: -0.02em; }
-  h2 { font-size: var(--ds-text-size-h3); letter-spacing: -0.01em; }
-  h3 { font-size: 1.05rem; line-height: 1.3; }
-  p { margin: 0; }
-  a { color: var(--ds-color-text-link); }
-  .tag { display: inline-block; font-family: var(--ds-font-code); font-size: var(--ds-text-size-caption); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-color-text-secondary); }
-  .lede { font-size: var(--ds-text-size-lead); max-width: 52ch; }
-  header { display: flex; flex-direction: column; gap: var(--ds-space-sm); }
-  section { display: flex; flex-direction: column; gap: var(--ds-space-lg); }
-  .part-head { display: flex; flex-direction: column; gap: var(--ds-space-2xs); padding-top: var(--ds-space-sm); border-top: var(--ds-shape-rule-width) solid var(--ds-shape-line-color); }
-  .part-head h2 { margin-top: var(--ds-space-2xs); }
-  .skip { color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-small); }
-
-  .steps { display: flex; flex-direction: column; gap: var(--ds-space-xl); }
-  .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 18px; }
-  .num { width: 40px; height: 40px; border-radius: 50%; background: var(--ds-color-action-primary); color: var(--ds-color-text-on-action); display: grid; place-items: center; font-family: var(--ds-font-display); font-weight: var(--ds-text-weight-heading); font-size: 1rem; }
-  .step-body { display: flex; flex-direction: column; gap: var(--ds-space-xs); min-width: 0; padding-top: 5px; }
-  .muted { color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-small); }
-  .where { align-self: flex-start; font-family: var(--ds-font-code); font-size: var(--ds-text-size-caption); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 500; padding: 2px 10px; border-radius: var(--ds-shape-radius-chip); background: var(--ds-color-action-subtle); color: var(--ds-color-text-primary); }
-  .where.claude { background: transparent; box-shadow: inset 0 0 0 1px var(--ds-color-action-primary); }
-
-  .btn { align-self: flex-start; display: inline-block; background: var(--ds-color-action-primary); color: var(--ds-color-text-on-action); font-weight: var(--ds-text-weight-strong); text-decoration: none; border-radius: var(--ds-shape-radius-button); padding: 12px 20px; }
-  .btn:hover, .copy:hover { background: var(--ds-color-action-primary-hover); }
-  .btn:active, .copy:active { background: var(--ds-color-action-primary-active); }
-  .btn:focus-visible, .copy:focus-visible, summary:focus-visible { outline: 3px solid var(--ds-color-focus); outline-offset: 2px; }
-  kbd { font-family: var(--ds-font-code); font-size: 0.86em; background: var(--ds-color-bg-surface); border: 1px solid var(--ds-color-border-strong); border-radius: var(--ds-shape-radius-chip); padding: 1px 6px; white-space: nowrap; }
-  .cmd { position: relative; background: var(--ds-color-bg-subtle); color: var(--ds-color-text-primary); border-radius: var(--ds-shape-radius-card); padding: 16px 96px 16px 18px; }
-  .cmd code { font-family: var(--ds-font-code); font-size: 0.93rem; white-space: pre-wrap; overflow-wrap: anywhere; display: block; }
-  .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: var(--ds-text-size-small); font-weight: var(--ds-text-weight-strong); background: var(--ds-color-action-primary); color: var(--ds-color-text-on-action); border: 0; border-radius: var(--ds-shape-radius-button); padding: 7px 12px; cursor: pointer; }
-  .say { font-family: var(--ds-font-code); font-size: 0.93rem; background: var(--ds-color-action-subtle); border-radius: var(--ds-shape-radius-chip); padding: 10px 14px; overflow-wrap: anywhere; }
-  .btn, .copy { transition: background-color var(--ds-motion-duration-fast) var(--ds-motion-easing-standard); }
-
-  details.why { border-left: var(--ds-shape-rule-width) solid var(--ds-color-action-primary); }
-  details.why summary { cursor: pointer; padding: 4px 0 4px 14px; font-weight: 500; font-size: 0.95rem; color: var(--ds-color-text-link); }
-  details.why > div { padding: 8px 0 4px 14px; color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-small); display: flex; flex-direction: column; gap: 10px; }
-  details.why ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px; }
-  details.help { border-block: var(--ds-shape-divider-width) solid var(--ds-shape-line-color); }
-  details.help summary { cursor: pointer; padding: 16px 0; font-weight: var(--ds-text-weight-strong); }
-  details.help > div { padding: 0 0 20px; display: flex; flex-direction: column; gap: var(--ds-space-md); }
-  details.help h3 { font-size: 1rem; margin-bottom: 4px; }
-  details.help p { color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-small); }
-
-  .use { display: flex; flex-direction: column; gap: var(--ds-space-lg); }
-  .use > div { display: flex; flex-direction: column; gap: 10px; }
-  footer { color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-small); }
-
-  @media (max-width: 640px) {
-    .cmd { padding: 14px 14px 56px; }
-    .copy { top: auto; bottom: 10px; }
-    .step { grid-template-columns: 34px minmax(0, 1fr); gap: 4px 14px; }
-    .num { width: 34px; height: 34px; font-size: 0.95rem; }
-  }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
 
-  <header>
-    <span class="tag">Guia para Mac · versão 0.1.0</span>
-    <h1>Guia de instalação e uso do agente de laudo</h1>
-    <p class="lede">Olá! Este guia vai ajudar você a instalar e a usar o agente de laudo. O agente é um ajudante que funciona dentro do Claude: cria a pasta de cada paciente e salva em PDF as respostas dos formulários. Ele não escreve parecer nem interpreta resultados.</p>
-    <p class="muted">Siga os passos na ordem. Qualquer dúvida, fale com a Bruna.</p>
-  </header>
-
-  <section aria-labelledby="p1">
-    <div class="part-head">
-      <span class="tag">Parte 1</span>
-      <h2 id="p1">Preparar o computador</h2>
-      <p class="skip">Já tem o Claude, um plano pago e o Chrome? Pule para a Parte 2.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Instale o Claude</h3>
-        <p>Baixe o aplicativo, abra o arquivo e arraste o Claude para a pasta Aplicativos.</p>
-        <a class="btn" href="https://claude.ai/download">Baixar o Claude</a>
-      </div></div>
-      <div class="step"><div class="num">2</div><div class="step-body">
-        <span class="where claude">No Claude</span>
-        <h3>Entre na sua conta</h3>
-        <p>Abra o Claude e entre com o seu e-mail ou a conta Google. Se não tiver conta, crie na mesma tela.</p>
-      </div></div>
-      <div class="step"><div class="num">3</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Assine um plano pago</h3>
-        <p>Escolha o Pro, o Max ou o Ultra. Em dúvida, fale com a Bruna.</p>
-        <a class="btn" href="https://claude.com/pricing">Ver os planos</a>
-      </div></div>
-      <div class="step"><div class="num">4</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Tenha o Google Chrome</h3>
-        <p>Se ele ainda não estiver na pasta Aplicativos, baixe.</p>
-        <a class="btn" href="https://www.google.com/chrome/">Baixar o Chrome</a>
-      </div></div>
-    </div>
-    <details class="why">
-      <summary>O que é cada etapa?</summary>
-      <div><ol>
-        <li>O Claude é o programa onde o agente funciona.</li>
-        <li>A conta guarda o seu plano.</li>
-        <li>O agente usa um recurso chamado Claude Code, que não está no plano gratuito. Os preços mudam, por isso não aparecem aqui.</li>
-        <li>O agente usa o Chrome para gerar os PDFs. O Microsoft Edge também serve.</li>
-      </ol></div>
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html" aria-current="page">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
     </details>
-  </section>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
 
-  <section aria-labelledby="p2">
-    <div class="part-head">
-      <span class="tag">Parte 2</span>
-      <h2 id="p2">Instalar o agente</h2>
-      <p class="skip">Os passos 5 a 8 são feitos no computador, fora do Claude. Você só volta ao Claude no passo 9.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">5</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Baixe e abra o arquivo</h3>
-        <p>Depois de baixar, dê dois cliques nele. Deve aparecer a pasta <kbd>laudo-agente</kbd> dentro de Downloads.</p>
-        <a class="btn" href="https://github.com/brunabeninca/laudo-assistente/releases/download/v0.1.0/laudo-agente-0.1.0.zip">Baixar o arquivo do agente</a>
-      </div></div>
-      <div class="step"><div class="num">6</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Abra o Terminal</h3>
-        <p>Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte <kbd>Enter</kbd>.</p>
-      </div></div>
-      <div class="step"><div class="num">7</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Cole o comando</h3>
-        <p>Clique em Copiar, cole no Terminal com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>. Deu certo quando aparecer "Pronto" no fim.</p>
-        <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh</code><button class="copy" type="button">Copiar</button></div>
-        <p class="muted">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em Instalar, espere e cole o comando de novo.</p>
-      </div></div>
-      <div class="step"><div class="num">8</div><div class="step-body">
-        <span class="where">No computador</span>
-        <h3>Reabra o Claude</h3>
-        <p>Se o Claude estiver aberto, feche por completo com <kbd>Cmd</kbd> + <kbd>Q</kbd>. Depois abra o aplicativo.</p>
-      </div></div>
-      <div class="step"><div class="num">9</div><div class="step-body">
-        <span class="where claude">No Claude</span>
-        <h3>Confira</h3>
-        <p>No Claude, abra a aba <strong>Code</strong>, escolha a pasta onde ficam os seus pacientes e digite <kbd>/</kbd>. Devem aparecer <kbd>iniciar-paciente</kbd> e <kbd>registrar-coleta</kbd>.</p>
-      </div></div>
-    </div>
-    <details class="why">
-      <summary>O que é cada etapa?</summary>
-      <div><ol start="5">
-        <li>É o arquivo com o agente. Ele vem compactado e precisa ser aberto. Se o seu navegador já abriu sozinho, tudo bem.</li>
-        <li>O Terminal é um programa do Mac onde se colam comandos. Você só cola um comando pronto, sem digitar nada. O Claude pode estar aberto ou fechado nesta hora.</li>
-        <li>O comando coloca o agente dentro do Claude e faz um teste rápido. Ele não pede senha, não apaga nada e só mexe numa pasta do Claude no seu usuário.</li>
-        <li>O Claude só enxerga o agente depois de ser aberto de novo. Se ele estava aberto, é preciso sair do aplicativo: fechar só a janela não basta.</li>
-        <li>Confirma que o agente foi instalado. Os nomes dos botões do Claude podem variar um pouco conforme a versão.</li>
-      </ol></div>
-    </details>
-  </section>
-
-  <section aria-labelledby="p3">
-    <div class="part-head">
-      <span class="tag">Parte 3</span>
-      <h2 id="p3">Usar o agente</h2>
-      <p class="skip">Aqui você usa o Claude, na aba Code.</p>
-    </div>
-    <div class="use">
-      <div>
-        <h3>Antes da avaliação</h3>
-        <p>Baixe a planilha da anamnese em CSV e, no Claude, escreva:</p>
-        <div class="say">iniciar processo do paciente Fulano</div>
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Guia para Mac · versão 0.1.0</span>
+        <h1>Agente de laudo</h1>
+        <p class="lede">Olá! Este é o guia do agente de laudo. O agente é um ajudante que funciona dentro do Claude: cria a pasta de cada paciente e salva em PDF as respostas dos formulários. Ele não escreve parecer nem interpreta resultados.</p>
+        <p class="muted">Use o menu para ir direto ao que você precisa. Qualquer dúvida, fale com a Bruna.</p>
+      </header>
+      <div class="cards">
+        <a class="card-link" href="preparar-computador.html"><span class="t">Instalar</span><span class="d">Preparar o computador e instalar o agente. Você faz uma vez.</span></a>
+        <a class="card-link" href="antes-de-usar.html"><span class="t">Usar o agente</span><span class="d">O dia a dia: iniciar um paciente e registrar a coleta.</span></a>
+        <a class="card-link" href="problemas.html"><span class="t">Ajuda</span><span class="d">Soluções para os problemas mais comuns.</span></a>
       </div>
-      <div>
-        <h3>No dia da avaliação</h3>
-        <p>Baixe a planilha da coleta em CSV e, no Claude, escreva:</p>
-        <div class="say">registrar a coleta do paciente Fulano</div>
-      </div>
-    </div>
-    <p class="muted">No Google Planilhas, o CSV sai em Arquivo, Fazer download, Valores separados por vírgula. O agente confirma com você antes de criar qualquer coisa. Se o Claude pedir permissão para rodar comandos, pode permitir. Depois de usar, apague os CSVs da pasta Downloads: eles têm os dados de todos os pacientes.</p>
-  </section>
 
-  <section aria-labelledby="p4">
-    <div class="part-head">
-      <span class="tag">Parte 4</span>
-      <h2 id="p4">Se algo der errado</h2>
-    </div>
-    <details class="help">
-      <summary>Ver as soluções mais comuns</summary>
-      <div>
-        <div>
-          <h3>O Terminal não encontra o Python</h3>
-          <p>Cole este comando, clique em Instalar na janela que aparecer e espere terminar. Depois repita o passo 7.</p>
-          <div class="cmd" style="margin-top:10px"><code>xcode-select --install</code><button class="copy" type="button">Copiar</button></div>
-        </div>
-        <div>
-          <h3>Os comandos não aparecem quando digito /</h3>
-          <p>Feche o Claude com Cmd + Q e abra de novo. Se continuar igual, cole o comando abaixo e veja se alguma linha começa com [erro].</p>
-          <div class="cmd" style="margin-top:10px"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh verificar</code><button class="copy" type="button">Copiar</button></div>
-        </div>
-        <div>
-          <h3>O PDF não foi gerado</h3>
-          <p>Confira se o Chrome (ou o Edge) está na pasta Aplicativos e rode a conferência de novo.</p>
-        </div>
-        <div>
-          <h3>O agente quer criar a pasta no lugar errado</h3>
-          <p>Responda que não. Abra uma nova conversa na aba Code, escolhendo a pasta certa, e peça de novo.</p>
-        </div>
-        <div>
-          <h3>Atualizar ou remover o agente</h3>
-          <p>Para atualizar, baixe o arquivo novo e repita o passo 7. Para remover, cole o comando abaixo e digite sim. As pastas e os PDFs dos pacientes não são tocados.</p>
-          <div class="cmd" style="margin-top:10px"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh desinstalar</code><button class="copy" type="button">Copiar</button></div>
-        </div>
-      </div>
-    </details>
-    <p class="muted">Se nada resolver, tire uma foto da tela do Terminal e mande para a Bruna.</p>
-  </section>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
 
-  <footer>Guia do agente de laudo · versão 0.1.0</footer>
 </div>
-
 <script>
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -247,9 +77,7 @@
         var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
         btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
       }
-      try {
-        navigator.clipboard.writeText(texto).then(feito, selecionar);
-      } catch (e) { selecionar(); }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
     });
   });
 </script>

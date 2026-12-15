@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparar o computador · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html" aria-current="page">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Instalação</span>
+        <h1>Preparar o computador</h1>
+        <p class="lede">Para começar, o seu Mac precisa de três coisas: o aplicativo Claude, uma conta com plano pago e o Google Chrome.</p>
+        <p class="muted">Já tem tudo isso? Vá direto para <a href="instalar-agente.html">Instalar o agente</a>.</p>
+      </header>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="step-body">
+          <span class="where">No computador</span>
+          <h3>Instale o Claude</h3>
+          <p>Baixe o aplicativo, abra o arquivo e arraste o Claude para a pasta Aplicativos.</p>
+          <a class="btn" href="https://claude.ai/download">Baixar o Claude</a>
+        </div></div>
+        <div class="step"><div class="num">2</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Entre na sua conta</h3>
+          <p>Abra o Claude e entre com o seu e-mail ou a conta Google. Se não tiver conta, crie na mesma tela.</p>
+        </div></div>
+        <div class="step"><div class="num">3</div><div class="step-body">
+          <span class="where">No computador</span>
+          <h3>Assine um plano pago</h3>
+          <p>Escolha o Pro, o Max ou o Ultra. Em dúvida, fale com a Bruna.</p>
+          <a class="btn" href="https://claude.com/pricing">Ver os planos</a>
+        </div></div>
+        <div class="step"><div class="num">4</div><div class="step-body">
+          <span class="where">No computador</span>
+          <h3>Tenha o Google Chrome</h3>
+          <p>Se ele ainda não estiver na pasta Aplicativos, baixe.</p>
+          <a class="btn" href="https://www.google.com/chrome/">Baixar o Chrome</a>
+        </div></div>
+      </div>
+      <details class="why">
+        <summary>O que é cada etapa?</summary>
+        <div><ol>
+          <li>O Claude é o programa onde o agente funciona.</li>
+          <li>A conta guarda o seu plano.</li>
+          <li>O agente usa um recurso chamado Claude Code, que não está no plano gratuito. Os preços mudam, por isso não aparecem aqui.</li>
+          <li>O agente usa o Chrome para gerar os PDFs. O Microsoft Edge também serve.</li>
+        </ol></div>
+      </details>
+      <nav class="pager" aria-label="Navegar entre páginas">
+        <a class="prox" href="instalar-agente.html"><span class="k">Próxima</span><span class="t">Instalar o agente</span></a>
+      </nav>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>

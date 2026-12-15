@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualizar ou remover · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html" aria-current="page">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Instalação</span>
+        <h1>Atualizar ou remover</h1>
+        <p class="lede">Quando sair uma versão nova, ou se você não quiser mais o agente, é por aqui.</p>
+      </header>
+
+      <section class="block">
+        <h2>Atualizar para uma versão nova</h2>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div class="step-body">
+            <span class="where">No computador</span>
+            <h3>Apague a versão antiga</h3>
+            <p>Na pasta Downloads, apague a pasta <kbd>laudo-agente</kbd> e o arquivo <kbd>.zip</kbd> antigo.</p>
+            <details class="why">
+              <summary>Por que apagar?</summary>
+              <div><p>Se a pasta antiga ficar lá, o Mac pode dar outro nome à pasta nova, e o comando de instalação abriria a versão antiga.</p></div>
+            </details>
+          </div></div>
+          <div class="step"><div class="num">2</div><div class="step-body">
+            <span class="where">No computador</span>
+            <h3>Baixe e abra o arquivo novo</h3>
+            <p>Na página de versões, baixe o arquivo <kbd>.zip</kbd> mais recente e dê dois cliques nele.</p>
+            <a class="btn" href="https://github.com/brunabeninca/laudo-assistente/releases/latest">Ver a versão mais recente</a>
+          </div></div>
+          <div class="step"><div class="num">3</div><div class="step-body">
+            <span class="where">No computador</span>
+            <h3>Cole o comando de instalação</h3>
+            <p>É o mesmo comando da primeira instalação. Abra o Terminal, cole e aperte <kbd>Enter</kbd>.</p>
+            <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh</code><button class="copy" type="button">Copiar</button></div>
+          </div></div>
+          <div class="step"><div class="num">4</div><div class="step-body">
+            <span class="where">No computador</span>
+            <h3>Reabra o Claude</h3>
+            <p>Feche por completo com <kbd>Cmd</kbd> + <kbd>Q</kbd> e abra de novo.</p>
+          </div></div>
+        </div>
+        <p class="muted">A versão anterior fica guardada num backup, caso você precise voltar.</p>
+      </section>
+
+      <section class="block">
+        <h2>Remover o agente</h2>
+        <p>Abra o Terminal, cole o comando abaixo e digite <kbd>sim</kbd> quando ele perguntar.</p>
+        <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh desinstalar</code><button class="copy" type="button">Copiar</button></div>
+        <p class="muted">As pastas e os PDFs dos pacientes não são tocados.</p>
+      </section>
+      <nav class="pager" aria-label="Navegar entre páginas">
+        <a href="instalar-agente.html"><span class="k">Anterior</span><span class="t">Instalar o agente</span></a>
+      </nav>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>

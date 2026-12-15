@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="designer" data-mode="light" data-style="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes de usar · Agente de laudo</title>
+<link rel="stylesheet" href="ds/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="layout">
+
+  <aside class="side">
+    <a class="brand" href="index.html">Agente de laudo<small>versão 0.1.0</small></a>
+    <details class="menu" id="menu" open>
+      <summary>Menu</summary>
+      <nav aria-label="Menu do guia">
+        <div class="nav-group">
+          <a href="index.html">Início</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Instalação</span>
+          <a href="preparar-computador.html">Preparar o computador</a>
+          <a href="instalar-agente.html">Instalar o agente</a>
+          <a href="atualizar-remover.html">Atualizar ou remover</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Usar o agente</span>
+          <a href="antes-de-usar.html" aria-current="page">Antes de usar</a>
+          <a href="iniciar-paciente.html">Iniciar um paciente novo</a>
+          <a href="registrar-coleta.html">Registrar a coleta</a>
+          <a href="regras-do-agente.html">O que o agente faz e não faz</a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-label">Ajuda</span>
+          <a href="problemas.html">Problemas comuns</a>
+        </div>
+      </nav>
+    </details>
+  </aside>
+  <script>
+    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    (function () {
+      var menu = document.getElementById('menu');
+      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+    })();
+  </script>
+
+  <main id="conteudo">
+    <article class="content">
+      <header>
+        <span class="tag">Usar o agente</span>
+        <h1>Antes de usar</h1>
+        <p class="lede">Estes dois passos valem sempre que você for usar o agente.</p>
+      </header>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Abra a aba Code</h3>
+          <p>Abra o Claude e entre na aba <strong>Code</strong>.</p>
+        </div></div>
+        <div class="step"><div class="num">2</div><div class="step-body">
+          <span class="where claude">No Claude</span>
+          <h3>Escolha a pasta dos pacientes</h3>
+          <p>Escolha como pasta de trabalho a pasta onde ficam as pastas dos seus pacientes.</p>
+        </div></div>
+      </div>
+      <details class="why">
+        <summary>Por que a pasta importa?</summary>
+        <div><p>O agente cria a pasta de cada paciente dentro da pasta de trabalho. Ele sempre mostra o lugar e pergunta antes de criar.</p></div>
+      </details>
+      <section class="block">
+        <h2>Agora escolha o que fazer</h2>
+        <div class="cards">
+          <a class="card-link" href="iniciar-paciente.html"><span class="t">Iniciar um paciente novo</span><span class="d">Cria a pasta e o PDF da anamnese.</span></a>
+          <a class="card-link" href="registrar-coleta.html"><span class="t">Registrar a coleta</span><span class="d">Salva o PDF do dia da avaliação.</span></a>
+        </div>
+        <p class="muted">Se o Claude pedir permissão para rodar comandos, pode permitir.</p>
+      </section>
+      <nav class="pager" aria-label="Navegar entre páginas">
+        <a class="prox" href="iniciar-paciente.html"><span class="k">Próxima</span><span class="t">Iniciar um paciente novo</span></a>
+      </nav>
+    </article>
+    <footer>Agente de laudo · versão 0.1.0 · Qualquer dúvida, fale com a Bruna.</footer>
+  </main>
+
+</div>
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code');
+      var texto = code.textContent;
+      function feito() { var antes = btn.textContent; btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = antes; }, 1600); }
+      function selecionar() {
+        var r = document.createRange(); r.selectNodeContents(code);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'Selecionado: Cmd+C'; setTimeout(function () { btn.textContent = 'Copiar'; }, 2400);
+      }
+      try { navigator.clipboard.writeText(texto).then(feito, selecionar); } catch (e) { selecionar(); }
+    });
+  });
+</script>
+</body>
+</html>
