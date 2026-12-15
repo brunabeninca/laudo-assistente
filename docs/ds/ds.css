@@ -1,0 +1,269 @@
+/* Design system da Bruna: @brunabeninca/tokens 0.2.0, tema designer.
+   Arquivo gerado por scripts/sincronizar_ds.py: não edite. */
+
+/* inter-latin-wght-normal */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(./fontes/inter-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* unbounded-latin-wght-normal */
+@font-face {
+  font-family: 'Unbounded Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(./fontes/unbounded-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* @brunabeninca/tokens — tema "designer". Arquivo gerado: não edite. */
+
+[data-theme="designer"] {
+  color-scheme: light;
+  --ds-color-bg-canvas: #e9edf0;
+  --ds-color-bg-surface: #f4f6f7;
+  --ds-color-bg-subtle: #dde4e9;
+  --ds-color-bg-input: #ffffff;
+  --ds-color-text-primary: #2a1838;
+  --ds-color-text-secondary: #4d5f6c;
+  --ds-color-text-on-action: #ffffff;
+  --ds-color-text-link: #7d4fa0;
+  --ds-color-border-default: #c5d0d8;
+  --ds-color-border-strong: #75899a;
+  --ds-color-action-primary: #7d4fa0;
+  --ds-color-action-primary-hover: #6a3f8b;
+  --ds-color-action-primary-active: #58327a;
+  --ds-color-action-subtle: #e6ddf0;
+  --ds-color-focus: #7d4fa0;
+  --ds-color-status-danger: #8f1226;
+  --ds-color-status-danger-bg: #fde0e3;
+  --ds-color-status-danger-border: #f3a0aa;
+  --ds-color-status-danger-solid: #d6293e;
+  --ds-color-status-success: #0b5a2b;
+  --ds-color-status-success-bg: #daf3e3;
+  --ds-color-status-success-border: #8fd3ac;
+  --ds-color-status-success-solid: #12803f;
+  --ds-color-status-warning: #5a4000;
+  --ds-color-status-warning-bg: #fff3c2;
+  --ds-color-status-warning-border: #f0d060;
+  --ds-color-status-warning-solid: #a87a00;
+  --ds-color-status-info: #0f3e7a;
+  --ds-color-status-info-bg: #dcebfb;
+  --ds-color-status-info-border: #9cc4f2;
+  --ds-color-status-info-solid: #1e6fd9;
+  --ds-font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-display: 'Unbounded Variable', Unbounded, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ds-text-size-caption: 0.75rem;
+  --ds-text-size-small: 0.875rem;
+  --ds-text-size-body: 1rem;
+  --ds-text-size-lead: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  --ds-text-size-h4: 1.25rem;
+  --ds-text-size-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.5rem);
+  --ds-text-size-h2: clamp(1.625rem, 1.25rem + 1.6vw, 2rem);
+  --ds-text-size-h1: clamp(2rem, 1.35rem + 2.4vw, 2.75rem);
+  --ds-text-size-display: 3.25rem;
+  --ds-text-weight-body: 400;
+  --ds-text-weight-strong: 600;
+  --ds-text-weight-heading: 700;
+  --ds-text-leading-heading: 1.15;
+  --ds-text-leading-body: 1.6;
+  --ds-space-3xs: 0.25rem;
+  --ds-space-2xs: 0.5rem;
+  --ds-space-xs: 0.75rem;
+  --ds-space-sm: 1rem;
+  --ds-space-md: 1.5rem;
+  --ds-space-lg: 2rem;
+  --ds-space-xl: 3rem;
+  --ds-space-2xl: 4rem;
+  --ds-space-3xl: 6rem;
+  --ds-space-4xl: 8rem;
+  --ds-radius-sm: 0.25rem;
+  --ds-radius-md: 0.5rem;
+  --ds-radius-lg: 1rem;
+  --ds-radius-pill: 9999px;
+  --ds-breakpoint-tablet: 48rem;
+  --ds-breakpoint-desktop: 64rem;
+  --ds-breakpoint-wide: 80rem;
+  --ds-grid-max-width: 75rem;
+  --ds-grid-reading-width: 68ch;
+  --ds-grid-columns-mobile: 4;
+  --ds-grid-columns-tablet: 8;
+  --ds-grid-columns-desktop: 12;
+  --ds-grid-gutter-mobile: 1rem;
+  --ds-grid-gutter-tablet: 1.5rem;
+  --ds-grid-gutter-desktop: 1.5rem;
+  --ds-grid-margin-mobile: 1.25rem;
+  --ds-grid-margin-tablet: 2rem;
+  --ds-grid-margin-desktop: 3rem;
+  --ds-section-padding-y-mobile: 4rem;
+  --ds-section-padding-y-desktop: 6rem;
+  --ds-motion-duration-fast: 120ms;
+  --ds-motion-duration-base: 200ms;
+  --ds-motion-duration-slow: 320ms;
+  --ds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-motion-easing-playful: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="designer"][data-mode="dark"] {
+  color-scheme: dark;
+  --ds-color-bg-canvas: #1f1829;
+  --ds-color-bg-surface: #2a2136;
+  --ds-color-bg-subtle: #17111f;
+  --ds-color-bg-input: #1f1829;
+  --ds-color-text-primary: #f4f6f7;
+  --ds-color-text-secondary: #b9b3c6;
+  --ds-color-text-on-action: #1f1829;
+  --ds-color-text-link: #b793da;
+  --ds-color-border-default: #4a3f5c;
+  --ds-color-border-strong: #7e7391;
+  --ds-color-action-primary: #b793da;
+  --ds-color-action-primary-hover: #c8abe6;
+  --ds-color-action-primary-active: #d6c0ee;
+  --ds-color-action-subtle: #3a2b4e;
+  --ds-color-focus: #b793da;
+  --ds-color-status-danger: #ff9aa6;
+  --ds-color-status-danger-bg: #3f1620;
+  --ds-color-status-danger-border: #8a2c3c;
+  --ds-color-status-danger-solid: #f0566b;
+  --ds-color-status-success: #6fd99a;
+  --ds-color-status-success-bg: #0f3321;
+  --ds-color-status-success-border: #24694a;
+  --ds-color-status-success-solid: #3fc074;
+  --ds-color-status-warning: #f5d76e;
+  --ds-color-status-warning-bg: #3a2e08;
+  --ds-color-status-warning-border: #7a6414;
+  --ds-color-status-warning-solid: #e8b923;
+  --ds-color-status-info: #8dbbf5;
+  --ds-color-status-info-bg: #12263f;
+  --ds-color-status-info-border: #2b5a93;
+  --ds-color-status-info-solid: #5a9beb;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme="designer"]:not([data-mode="light"]) {
+    color-scheme: dark;
+    --ds-color-bg-canvas: #1f1829;
+    --ds-color-bg-surface: #2a2136;
+    --ds-color-bg-subtle: #17111f;
+    --ds-color-bg-input: #1f1829;
+    --ds-color-text-primary: #f4f6f7;
+    --ds-color-text-secondary: #b9b3c6;
+    --ds-color-text-on-action: #1f1829;
+    --ds-color-text-link: #b793da;
+    --ds-color-border-default: #4a3f5c;
+    --ds-color-border-strong: #7e7391;
+    --ds-color-action-primary: #b793da;
+    --ds-color-action-primary-hover: #c8abe6;
+    --ds-color-action-primary-active: #d6c0ee;
+    --ds-color-action-subtle: #3a2b4e;
+    --ds-color-focus: #b793da;
+    --ds-color-status-danger: #ff9aa6;
+    --ds-color-status-danger-bg: #3f1620;
+    --ds-color-status-danger-border: #8a2c3c;
+    --ds-color-status-danger-solid: #f0566b;
+    --ds-color-status-success: #6fd99a;
+    --ds-color-status-success-bg: #0f3321;
+    --ds-color-status-success-border: #24694a;
+    --ds-color-status-success-solid: #3fc074;
+    --ds-color-status-warning: #f5d76e;
+    --ds-color-status-warning-bg: #3a2e08;
+    --ds-color-status-warning-border: #7a6414;
+    --ds-color-status-warning-solid: #e8b923;
+    --ds-color-status-info: #8dbbf5;
+    --ds-color-status-info-bg: #12263f;
+    --ds-color-status-info-border: #2b5a93;
+    --ds-color-status-info-solid: #5a9beb;
+  }
+}
+
+/* @brunabeninca/tokens — estilos de forma e linha. Arquivo gerado: não edite. */
+
+:where(:root),
+[data-style="editorial"] {
+  --ds-shape-radius-button: 0;
+  --ds-shape-radius-input: 0;
+  --ds-shape-radius-card: 0;
+  --ds-shape-radius-chip: 0;
+  --ds-shape-radius-alert: 0;
+  --ds-shape-card-border-width: 0;
+  --ds-shape-card-fill: transparent;
+  --ds-shape-card-shadow-offset: 0;
+  --ds-shape-button-border-width: 0;
+  --ds-shape-button-secondary-border-width: 1px;
+  --ds-shape-button-shadow-offset: 0;
+  --ds-shape-chip-border-width: 0;
+  --ds-shape-divider-width: 1px;
+  --ds-shape-rule-width: 3px;
+  --ds-shape-input-border-width-top: 0;
+  --ds-shape-input-border-width-right: 0;
+  --ds-shape-input-border-width-bottom: 1px;
+  --ds-shape-input-border-width-left: 0;
+  --ds-shape-input-fill: transparent;
+  --ds-shape-input-border-color: var(--ds-color-text-primary);
+  --ds-shape-alert-border-width-top: 1px;
+  --ds-shape-alert-border-width-right: 0;
+  --ds-shape-alert-border-width-bottom: 0;
+  --ds-shape-alert-border-width-left: 0;
+  --ds-shape-line-color: var(--ds-color-text-primary);
+}
+
+[data-style="heavy-line"] {
+  --ds-shape-radius-button: 0.25rem;
+  --ds-shape-radius-input: 0.25rem;
+  --ds-shape-radius-card: 0.25rem;
+  --ds-shape-radius-chip: 0.25rem;
+  --ds-shape-radius-alert: 0.25rem;
+  --ds-shape-card-border-width: 2px;
+  --ds-shape-card-fill: var(--ds-color-bg-surface);
+  --ds-shape-card-shadow-offset: 4px;
+  --ds-shape-button-border-width: 2px;
+  --ds-shape-button-secondary-border-width: 2px;
+  --ds-shape-button-shadow-offset: 3px;
+  --ds-shape-chip-border-width: 2px;
+  --ds-shape-divider-width: 2px;
+  --ds-shape-rule-width: 0;
+  --ds-shape-input-border-width-top: 2px;
+  --ds-shape-input-border-width-right: 2px;
+  --ds-shape-input-border-width-bottom: 2px;
+  --ds-shape-input-border-width-left: 2px;
+  --ds-shape-input-fill: var(--ds-color-bg-input);
+  --ds-shape-input-border-color: var(--ds-color-text-primary);
+  --ds-shape-alert-border-width-top: 2px;
+  --ds-shape-alert-border-width-right: 2px;
+  --ds-shape-alert-border-width-bottom: 2px;
+  --ds-shape-alert-border-width-left: 2px;
+  --ds-shape-line-color: var(--ds-color-text-primary);
+}
+
+[data-style="tonal"] {
+  --ds-shape-radius-button: 0.5rem;
+  --ds-shape-radius-input: 0.5rem;
+  --ds-shape-radius-card: 0.75rem;
+  --ds-shape-radius-chip: 9999px;
+  --ds-shape-radius-alert: 0.5rem;
+  --ds-shape-card-border-width: 0;
+  --ds-shape-card-fill: var(--ds-color-bg-surface);
+  --ds-shape-card-shadow-offset: 0;
+  --ds-shape-button-border-width: 0;
+  --ds-shape-button-secondary-border-width: 1px;
+  --ds-shape-button-shadow-offset: 0;
+  --ds-shape-chip-border-width: 0;
+  --ds-shape-divider-width: 0;
+  --ds-shape-rule-width: 0;
+  --ds-shape-input-border-width-top: 0;
+  --ds-shape-input-border-width-right: 0;
+  --ds-shape-input-border-width-bottom: 0;
+  --ds-shape-input-border-width-left: 0;
+  --ds-shape-input-fill: var(--ds-color-bg-subtle);
+  --ds-shape-input-border-color: var(--ds-color-border-strong);
+  --ds-shape-alert-border-width-top: 0;
+  --ds-shape-alert-border-width-right: 0;
+  --ds-shape-alert-border-width-bottom: 0;
+  --ds-shape-alert-border-width-left: 0;
+  --ds-shape-line-color: var(--ds-color-border-default);
+}
