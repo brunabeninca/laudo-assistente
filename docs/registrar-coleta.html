@@ -40,10 +40,15 @@
     </details>
   </aside>
   <script>
-    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    /* No celular o menu começa fechado; no computador fica sempre aberto, mesmo se a janela mudar de tamanho.
+       Fica aqui, logo depois do menu, para não piscar aberto. */
     (function () {
       var menu = document.getElementById('menu');
-      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+      if (!menu) { return; }
+      var estreita = window.matchMedia('(max-width: 899px)');
+      function ajustar() { if (estreita.matches) { menu.removeAttribute('open'); } else { menu.setAttribute('open', ''); } }
+      ajustar();
+      if (estreita.addEventListener) { estreita.addEventListener('change', ajustar); } else if (estreita.addListener) { estreita.addListener(ajustar); }
     })();
   </script>
 

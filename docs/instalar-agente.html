@@ -40,10 +40,15 @@
     </details>
   </aside>
   <script>
-    /* No celular o menu começa fechado. Fica aqui, logo depois do menu, para não piscar aberto. */
+    /* No celular o menu começa fechado; no computador fica sempre aberto, mesmo se a janela mudar de tamanho.
+       Fica aqui, logo depois do menu, para não piscar aberto. */
     (function () {
       var menu = document.getElementById('menu');
-      if (menu && window.matchMedia('(max-width: 899px)').matches) { menu.removeAttribute('open'); }
+      if (!menu) { return; }
+      var estreita = window.matchMedia('(max-width: 899px)');
+      function ajustar() { if (estreita.matches) { menu.removeAttribute('open'); } else { menu.setAttribute('open', ''); } }
+      ajustar();
+      if (estreita.addEventListener) { estreita.addEventListener('change', ajustar); } else if (estreita.addListener) { estreita.addListener(ajustar); }
     })();
   </script>
 
@@ -56,45 +61,73 @@
         <p class="muted">Os passos 1 a 4 são feitos no computador, fora do Claude. Você só volta ao Claude no passo 5.</p>
       </header>
       <div class="steps">
+
         <div class="step"><div class="num">1</div><div class="step-body">
           <span class="where">No computador</span>
-          <h3>Baixe e abra o arquivo</h3>
-          <p>Depois de baixar, dê dois cliques nele. Deve aparecer a pasta <kbd>laudo-agente</kbd> dentro de Downloads.</p>
+          <h3>Baixe o arquivo do agente</h3>
+          <ol class="list">
+            <li>Clique no botão abaixo. O Mac baixa um arquivo chamado <kbd>laudo-agente-0.1.0.zip</kbd>.</li>
+            <li>Abra o <strong>Finder</strong> (o ícone azul com um rosto, no Dock) e clique em <strong>Downloads</strong>, na coluna da esquerda.</li>
+            <li>Dê dois cliques no arquivo <kbd>laudo-agente-0.1.0.zip</kbd>.</li>
+          </ol>
           <a class="btn" href="https://github.com/brunabeninca/laudo-assistente/releases/download/v0.1.0/laudo-agente-0.1.0.zip">Baixar o arquivo do agente</a>
+          <p class="muted">Deu certo quando aparecer, ao lado do arquivo, uma pasta chamada <kbd>laudo-agente</kbd>.</p>
+          <details class="why">
+            <summary>O que é este arquivo?</summary>
+            <div><p>É o arquivo com o agente. Ele vem compactado, por isso termina em .zip, e precisa ser aberto antes de instalar. Se o seu navegador já abriu sozinho, tudo bem: só confira se a pasta <kbd>laudo-agente</kbd> está dentro de Downloads.</p></div>
+          </details>
         </div></div>
+
         <div class="step"><div class="num">2</div><div class="step-body">
           <span class="where">No computador</span>
           <h3>Abra o Terminal</h3>
+          <p>O Terminal é um programa que já vem no seu Mac. É uma janela de texto onde se colam comandos. Você só vai colar um comando pronto, sem digitar nada.</p>
           <p>Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte <kbd>Enter</kbd>.</p>
+          <figure class="demo">
+            <img src="img/abrir-terminal.gif" width="960" height="540" alt="Animação: o usuário aperta Cmd e Espaço, digita Terminal e aperta Enter. A janela do Terminal se abre.">
+            <figcaption>Ilustração: a sua tela pode ter pequenas diferenças.</figcaption>
+          </figure>
         </div></div>
+
         <div class="step"><div class="num">3</div><div class="step-body">
           <span class="where">No computador</span>
           <h3>Cole o comando</h3>
-          <p>Clique em Copiar, cole no Terminal com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>. Deu certo quando aparecer "Pronto" no fim.</p>
+          <p>Clique em Copiar, volte à janela do Terminal, cole com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>.</p>
           <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh</code><button class="copy" type="button">Copiar</button></div>
-          <p class="muted">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em Instalar, espere e cole o comando de novo.</p>
+          <figure class="demo">
+            <img src="img/colar-comando.gif" width="960" height="540" alt="Animação: o comando é colado no Terminal, o usuário aperta Enter e aparecem linhas com [ok] até a mensagem Pronto.">
+            <figcaption>Deu certo quando aparecer a palavra Pronto no fim.</figcaption>
+          </figure>
+          <p class="muted">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em Instalar, espere terminar e cole o comando de novo.</p>
+          <details class="why">
+            <summary>O que este comando faz?</summary>
+            <div><p>Ele coloca o agente dentro do Claude e faz um teste rápido. Não pede senha, não apaga nada e só mexe numa pasta do Claude no seu usuário.</p></div>
+          </details>
         </div></div>
+
         <div class="step"><div class="num">4</div><div class="step-body">
           <span class="where">No computador</span>
           <h3>Reabra o Claude</h3>
           <p>Se o Claude estiver aberto, feche por completo com <kbd>Cmd</kbd> + <kbd>Q</kbd>. Depois abra o aplicativo.</p>
+          <details class="why">
+            <summary>Por que reabrir?</summary>
+            <div><p>O Claude só enxerga o agente depois de ser aberto de novo. Se ele estava aberto, é preciso sair do aplicativo: fechar só a janela não basta.</p></div>
+          </details>
         </div></div>
+
         <div class="step"><div class="num">5</div><div class="step-body">
           <span class="where claude">No Claude</span>
-          <h3>Confira</h3>
-          <p>No Claude, abra a aba <strong>Code</strong>, escolha a pasta onde ficam os seus pacientes e digite <kbd>/</kbd>. Devem aparecer <kbd>iniciar-paciente</kbd> e <kbd>registrar-coleta</kbd>.</p>
+          <h3>Confira se o agente apareceu</h3>
+          <ol class="list">
+            <li>Abra o Claude e clique em <strong>Code</strong>.</li>
+            <li>Se ele pedir uma pasta, escolha a pasta onde ficam as pastas dos seus pacientes.</li>
+            <li>Na caixa de mensagem, digite só uma barra: <kbd>/</kbd></li>
+          </ol>
+          <p>Vai abrir uma lista. Procure nela <kbd>iniciar-paciente</kbd> e <kbd>registrar-coleta</kbd>. Se eles aparecerem, a instalação está pronta.</p>
+          <p class="muted">Não apareceram? Veja <a href="problemas.html">Problemas comuns</a>. Os nomes dos botões do Claude podem variar um pouco conforme a versão.</p>
         </div></div>
+
       </div>
-      <details class="why">
-        <summary>O que é cada etapa?</summary>
-        <div><ol>
-          <li>É o arquivo com o agente. Ele vem compactado e precisa ser aberto. Se o seu navegador já abriu sozinho, tudo bem.</li>
-          <li>O Terminal é um programa do Mac onde se colam comandos. Você só cola um comando pronto, sem digitar nada. O Claude pode estar aberto ou fechado nesta hora.</li>
-          <li>O comando coloca o agente dentro do Claude e faz um teste rápido. Ele não pede senha, não apaga nada e só mexe numa pasta do Claude no seu usuário.</li>
-          <li>O Claude só enxerga o agente depois de ser aberto de novo. Se ele estava aberto, é preciso sair do aplicativo: fechar só a janela não basta.</li>
-          <li>Confirma que o agente foi instalado. Os nomes dos botões do Claude podem variar um pouco conforme a versão.</li>
-        </ol></div>
-      </details>
       <div class="block">
         <h2>Instalou?</h2>
         <p>Veja como <a href="antes-de-usar.html">usar o agente</a>.</p>

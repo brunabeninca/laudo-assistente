@@ -76,6 +76,11 @@ details.why ol, details.why ul { margin: 0; padding-left: 1.2rem; display: flex;
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-lg); }
 .two > div { display: flex; flex-direction: column; gap: var(--ds-space-sm); }
 
+/* Animações ilustradas */
+.demo { margin: 0; display: flex; flex-direction: column; gap: var(--ds-space-2xs); }
+.demo img { display: block; width: 100%; max-width: 560px; height: auto; border-radius: var(--ds-shape-radius-card); border: 1px solid var(--ds-color-border-default); }
+.demo figcaption { color: var(--ds-color-text-secondary); font-size: var(--ds-text-size-caption); }
+
 /* Cartões de entrada da página inicial */
 .cards { display: grid; grid-template-columns: 1fr; gap: var(--ds-space-md); }
 .card-link { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ds-color-text-primary); background: var(--ds-color-bg-surface); border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-shape-radius-card); padding: 18px 20px; }
