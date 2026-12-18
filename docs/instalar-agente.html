@@ -84,8 +84,8 @@
 
         <div class="step"><div class="num">2</div><div class="step-body">
           <span class="where">No computador</span>
-          <h3>Abra o Terminal</h3>
-          <p>O Terminal é um programa que já vem no seu Mac. É uma janela de texto onde se colam comandos. Você só vai colar um comando pronto, sem digitar nada.</p>
+          <h3>Abra o Terminal do seu computador</h3>
+          <p>O Terminal é uma janela de texto onde se colam comandos.</p>
           <p>Aperte <kbd>Cmd</kbd> + <kbd>Espaço</kbd>, digite <strong>Terminal</strong> e aperte <kbd>Enter</kbd>.</p>
           <figure class="demo">
             <img src="img/abrir-terminal.gif" width="960" height="540" alt="Animação: o usuário aperta Cmd e Espaço, digita Terminal e aperta Enter. A janela do Terminal se abre.">
@@ -96,13 +96,14 @@
         <div class="step"><div class="num">3</div><div class="step-body">
           <span class="where">No computador</span>
           <h3>Cole o comando</h3>
-          <p>Clique em Copiar, volte à janela do Terminal, cole com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>.</p>
+          <p>Copie o comando da linha abaixo e cole na janela do seu Terminal (cole com <kbd>Cmd</kbd> + <kbd>V</kbd> e aperte <kbd>Enter</kbd>).</p>
           <div class="cmd"><code>cd ~/Downloads/laudo-agente &amp;&amp; bash instalar.sh</code><button class="copy" type="button">Copiar</button></div>
+          <p>Deu certo quando aparecer a palavra <strong>Pronto</strong> no fim. ✅</p>
           <figure class="demo">
             <img src="img/colar-comando.gif" width="960" height="540" alt="Animação: o comando é colado no Terminal, o usuário aperta Enter e aparecem linhas com [ok] até a mensagem Pronto.">
-            <figcaption>Deu certo quando aparecer a palavra Pronto no fim.</figcaption>
+            <figcaption>Ilustração: a sua tela pode ter pequenas diferenças.</figcaption>
           </figure>
-          <p class="muted">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em Instalar, espere terminar e cole o comando de novo.</p>
+          <div class="aviso">Se o Mac pedir para instalar ferramentas de desenvolvedor, clique em <strong>Instalar</strong>, espere terminar e cole o comando de novo.</div>
           <details class="why">
             <summary>O que este comando faz?</summary>
             <div><p>Ele coloca o agente dentro do Claude e faz um teste rápido. Não pede senha, não apaga nada e só mexe numa pasta do Claude no seu usuário.</p></div>
@@ -123,12 +124,19 @@
           <span class="where claude">No Claude</span>
           <h3>Confira se o agente apareceu</h3>
           <ol class="list">
-            <li>Abra o Claude e clique em <strong>Code</strong>.</li>
-            <li>Se ele pedir uma pasta, escolha a pasta onde ficam as pastas dos seus pacientes.</li>
-            <li>Na caixa de mensagem, digite só uma barra: <kbd>/</kbd></li>
+            <li>Abra o Claude e clique em <strong>Code</strong>, no alto da barra lateral.</li>
+            <li>Escolha a pasta de trabalho. Na linha logo abaixo da caixa de mensagem, deixe selecionada a opção <strong>Local</strong> (o seu computador). Ao lado, clique no botão da pasta e em <strong>Abrir pasta</strong> (ou <em>Open folder</em>). Escolha a pasta onde ficam as pastas dos seus pacientes.</li>
+            <li>Clique na caixa de mensagem e digite só uma barra: <kbd>/</kbd></li>
           </ol>
           <p>Vai abrir uma lista. Procure nela <kbd>iniciar-paciente</kbd> e <kbd>registrar-coleta</kbd>. Se eles aparecerem, a instalação está pronta.</p>
-          <p class="muted">Não apareceram? Veja <a href="problemas.html">Problemas comuns</a>. Os nomes dos botões do Claude podem variar um pouco conforme a versão.</p>
+          <p class="muted">Você não precisa começar nenhuma conversa nem fazer configuração: a lista aparece antes de você enviar qualquer mensagem. Não apareceram? Veja <a href="problemas.html">Problemas comuns</a>.</p>
+          <details class="why">
+            <summary>O que é a aba Code e por que escolher uma pasta?</summary>
+            <div>
+              <p>A aba Code é a parte do Claude onde o agente funciona. Cada conversa nela se chama sessão, e cada sessão trabalha em uma pasta do seu computador. Por isso a pasta é escolhida antes de começar: é dentro dela que o agente vai criar as pastas dos pacientes.</p>
+              <p>Se preferir, em vez de digitar a barra, clique no <strong>+</strong> ao lado da caixa de mensagem e em <strong>Slash commands</strong>. Os nomes dos botões podem variar um pouco conforme a versão do Claude.</p>
+            </div>
+          </details>
         </div></div>
 
       </div>
